@@ -1,0 +1,3 @@
+export default function ProductCard({product,onAdd}){
+ return <article className="product-card"><div className="product-image-wrap"><img src={product.image||'https://placehold.co/600x500?text=Product'} alt={product.name}/>{product.featured&&<span className="featured">FEATURED</span>}</div><div className="product-info"><span className="category">{product.category}</span><h3>{product.name}</h3><p>{product.description}</p><div className="product-bottom"><strong>₹{product.price.toLocaleString('en-IN')}</strong><button onClick={()=>onAdd(product)} disabled={product.stock<1}>{product.stock<1?'Sold out':'Add to bag +'}</button></div></div></article>
+}
